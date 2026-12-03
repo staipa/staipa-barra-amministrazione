@@ -4,7 +4,7 @@ Tags: admin bar, toolbar, barra, amministrazione
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Alleggerisce la barra di amministrazione: scegli quali voci nascondere, con una 
 
 == Description ==
 
-Il plugin annota da solo le voci principali della barra di amministrazione mentre navighi il sito. In Impostazioni → Barra amministrazione trovi l'elenco: spunta quelle da nascondere e salva.
+Il plugin annota da solo le voci principali della barra di amministrazione mentre navighi il sito. In Staipa → Barra amministrazione trovi l'elenco: spunta quelle da nascondere e salva.
 
 * Nascondere una voce la toglie solo dalla barra: la funzione resta raggiungibile dal menu laterale.
 * Il menu del tuo account non si può nascondere.
@@ -26,9 +26,12 @@ In wp-config.php: `define( 'STAIPA_SPEGNI', 'barra-amministrazione' );` riporta 
 
 1. Carica il plugin e attivalo.
 2. Naviga qualche pagina con la barra visibile.
-3. Apri Impostazioni → Barra amministrazione e scegli le voci da nascondere.
+3. Apri Staipa → Barra amministrazione e scegli le voci da nascondere.
 
 == Changelog ==
+
+= 1.1 =
+* Le impostazioni sono nel menù **Staipa** della barra laterale dell'amministrazione (Staipa → …), che si apre su Staipa Git Updater. I vecchi indirizzi in Impostazioni e Strumenti portano alla pagina nuova; dopo il salvataggio compare di nuovo "Impostazioni salvate".
 
 = 1.0.2 =
 * Nomi delle voci più puliti nell'elenco delle impostazioni (caratteri speciali decodificati).

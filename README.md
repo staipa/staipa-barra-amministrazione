@@ -6,7 +6,7 @@ Plugin WordPress che alleggerisce la barra di amministrazione (la barra nera in 
 
 1. Attiva il plugin.
 2. Naviga qualche pagina del pannello e del sito pubblico con la barra visibile: il plugin annota da solo le voci che compaiono.
-3. Vai in **Impostazioni → Barra amministrazione**, spunta le voci da nascondere e salva.
+3. Vai in **Staipa → Barra amministrazione**, spunta le voci da nascondere e salva.
 
 Note:
 
@@ -24,6 +24,10 @@ define( 'STAIPA_SPEGNI', 'barra-amministrazione' );
 ```
 
 La barra torna completa. La stessa costante vale per tutti i plugin Staipa: puoi elencarne più di uno separati da virgola, oppure scrivere `tutti`.
+
+## Menù Staipa
+
+Le impostazioni sono nella voce **Staipa** della barra laterale dell'amministrazione, condivisa da tutti i plugin Staipa e aperta su Staipa Git Updater. Il menù è nel file `staipa-menu.php`, uguale in ogni plugin: vale la prima copia caricata. I vecchi indirizzi (Impostazioni → …, Strumenti → …) portano alla pagina nuova.
 
 ## Aggiornamenti
 

@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Staipa Barra Amministrazione
- * Description: Alleggerisce la barra di amministrazione di WordPress: scegli dalle impostazioni quali voci nascondere, con una casella per ogni voce. Le voci vengono rilevate da sole mentre navighi il sito. Impostazioni in Impostazioni → Barra amministrazione.
- * Version: 1.0.2
+ * Description: Alleggerisce la barra di amministrazione di WordPress: scegli dalle impostazioni quali voci nascondere, con una casella per ogni voce. Le voci vengono rilevate da sole mentre navighi il sito. Impostazioni in Staipa → Barra amministrazione.
+ * Version: 1.1
  * Author: Stefano Giolo
  * Author URI: https://www.stefanogiolo.it
  * License: GPLv2 or later
@@ -16,6 +16,8 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+
+require_once __DIR__ . '/staipa-menu.php';
 
 final class Staipa_Barra_Amministrazione {
 
@@ -131,13 +133,7 @@ final class Staipa_Barra_Amministrazione {
 	}
 
 	public function menu() {
-		add_options_page(
-			'Barra amministrazione',
-			'Barra amministrazione',
-			'manage_options',
-			self::PAGE,
-			array( $this, 'pagina' )
-		);
+		Staipa_Menu::pagina( 'Barra amministrazione', 'Barra amministrazione', 'manage_options', self::PAGE, array( $this, 'pagina' ), 60 );
 	}
 
 	public function registra_impostazioni() {
@@ -236,13 +232,13 @@ final class Staipa_Barra_Amministrazione {
 	}
 
 	public function link_azioni( $links ) {
-		array_unshift( $links, '<a href="' . esc_url( admin_url( 'options-general.php?page=' . self::PAGE ) ) . '">Impostazioni</a>' );
+		array_unshift( $links, '<a href="' . esc_url( admin_url( 'admin.php?page=' . self::PAGE ) ) . '">Impostazioni</a>' );
 		return $links;
 	}
 
 	public function link_meta( $meta, $file ) {
 		if ( plugin_basename( __FILE__ ) === $file ) {
-			$meta[] = '<a href="' . esc_url( admin_url( 'options-general.php?page=' . self::PAGE ) ) . '#guida">Guida</a>';
+			$meta[] = '<a href="' . esc_url( admin_url( 'admin.php?page=' . self::PAGE ) ) . '#guida">Guida</a>';
 		}
 		return $meta;
 	}
