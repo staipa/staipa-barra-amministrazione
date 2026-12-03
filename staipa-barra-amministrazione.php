@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Staipa Barra Amministrazione
  * Description: Alleggerisce la barra di amministrazione di WordPress: scegli dalle impostazioni quali voci nascondere, con una casella per ogni voce. Le voci vengono rilevate da sole mentre navighi il sito. Impostazioni in Impostazioni → Barra amministrazione.
- * Version: 1.0.1
+ * Version: 1.0.2
  * Author: Stefano Giolo
  * Author URI: https://www.stefanogiolo.it
  * License: GPLv2 or later
@@ -112,9 +112,9 @@ final class Staipa_Barra_Amministrazione {
 			if ( in_array( $nodo->id, self::PROTETTE, true ) ) {
 				continue;
 			}
-			$titolo = trim( wp_strip_all_tags( (string) $nodo->title ) );
+			$titolo = trim( html_entity_decode( wp_strip_all_tags( (string) $nodo->title ), ENT_QUOTES, 'UTF-8' ) );
 			if ( '' === $titolo && ! empty( $nodo->meta['title'] ) ) {
-				$titolo = trim( wp_strip_all_tags( (string) $nodo->meta['title'] ) );
+				$titolo = trim( html_entity_decode( wp_strip_all_tags( (string) $nodo->meta['title'] ), ENT_QUOTES, 'UTF-8' ) );
 			}
 			// Via i numeri (commenti in attesa, aggiornamenti...): cambiano di continuo
 			// e farebbero riscrivere l'elenco a ogni pagina.

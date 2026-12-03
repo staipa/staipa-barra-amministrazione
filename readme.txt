@@ -4,7 +4,7 @@ Tags: admin bar, toolbar, barra, amministrazione
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -29,6 +29,9 @@ In wp-config.php: `define( 'STAIPA_SPEGNI', 'barra-amministrazione' );` riporta 
 3. Apri Impostazioni → Barra amministrazione e scegli le voci da nascondere.
 
 == Changelog ==
+
+= 1.0.2 =
+* Nomi delle voci più puliti nell'elenco delle impostazioni (caratteri speciali decodificati).
 
 = 1.0.1 =
 * Lavora subito prima che la barra venga disegnata, così nasconde anche le voci che alcuni plugin (WP Fastest Cache, UpdraftPlus, Maintenance) aggiungono all'ultimo momento.
