@@ -1,0 +1,34 @@
+=== Staipa Barra Amministrazione ===
+Contributors: staipa
+Tags: admin bar, toolbar, barra, amministrazione
+Requires at least: 6.0
+Tested up to: 6.9
+Requires PHP: 7.4
+Stable tag: 1.0
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+Alleggerisce la barra di amministrazione: scegli quali voci nascondere, con una casella per ogni voce.
+
+== Description ==
+
+Il plugin annota da solo le voci principali della barra di amministrazione mentre navighi il sito. In Impostazioni → Barra amministrazione trovi l'elenco: spunta quelle da nascondere e salva.
+
+* Nascondere una voce la toglie solo dalla barra: la funzione resta raggiungibile dal menu laterale.
+* Il menu del tuo account non si può nascondere.
+* Le scelte valgono per tutti gli utenti che vedono la barra.
+
+= Interruttore di emergenza =
+
+In wp-config.php: `define( 'STAIPA_SPEGNI', 'barra-amministrazione' );` riporta la barra completa senza entrare nel pannello. La stessa costante vale per tutti i plugin Staipa (più nomi separati da virgola, oppure `tutti`).
+
+== Installation ==
+
+1. Carica il plugin e attivalo.
+2. Naviga qualche pagina con la barra visibile.
+3. Apri Impostazioni → Barra amministrazione e scegli le voci da nascondere.
+
+== Changelog ==
+
+= 1.0 =
+* Prima versione: sostituisce lo snippet "Barra di amministrazione alleggerita".
