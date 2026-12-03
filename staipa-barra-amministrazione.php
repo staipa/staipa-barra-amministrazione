@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Staipa Barra Amministrazione
  * Description: Alleggerisce la barra di amministrazione di WordPress: scegli dalle impostazioni quali voci nascondere, con una casella per ogni voce. Le voci vengono rilevate da sole mentre navighi il sito. Impostazioni in Impostazioni → Barra amministrazione.
- * Version: 1.0
+ * Version: 1.0.1
  * Author: Stefano Giolo
  * Author URI: https://www.stefanogiolo.it
  * License: GPLv2 or later
@@ -29,7 +29,9 @@ final class Staipa_Barra_Amministrazione {
 
 	public static function init() {
 		$self = new self();
-		add_action( 'admin_bar_menu', array( $self, 'filtra_barra' ), PHP_INT_MAX );
+		// Alcuni plugin aggiungono le loro voci solo all'ultimo momento
+		// (wp_before_admin_bar_render): per questo si lavora lì, per ultimi.
+		add_action( 'wp_before_admin_bar_render', array( $self, 'filtra_barra' ), PHP_INT_MAX );
 		add_action( 'admin_menu', array( $self, 'menu' ) );
 		add_action( 'admin_init', array( $self, 'registra_impostazioni' ) );
 		add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), array( $self, 'link_azioni' ) );
@@ -66,12 +68,15 @@ final class Staipa_Barra_Amministrazione {
 
 	/**
 	 * Annota le voci principali della barra (per mostrarle nelle impostazioni)
-	 * e poi toglie quelle scelte. Gira per ultimo, dopo che tutti i plugin
-	 * hanno aggiunto le loro voci.
-	 *
-	 * @param WP_Admin_Bar $bar
+	 * e poi toglie quelle scelte. Gira per ultimo, subito prima che la barra
+	 * venga disegnata, dopo che tutti i plugin hanno aggiunto le loro voci.
 	 */
-	public function filtra_barra( $bar ) {
+	public function filtra_barra() {
+		global $wp_admin_bar;
+		$bar = $wp_admin_bar;
+		if ( ! is_object( $bar ) || ! method_exists( $bar, 'get_nodes' ) ) {
+			return;
+		}
 		$o = self::opzioni();
 
 		if ( current_user_can( 'manage_options' ) ) {
