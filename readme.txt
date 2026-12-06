@@ -4,7 +4,7 @@ Tags: admin bar, toolbar, barra, amministrazione
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.3
+Stable tag: 1.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -30,6 +30,9 @@ In wp-config.php: `define( 'STAIPA_SPEGNI', 'barra-amministrazione' );` riporta 
 3. Apri Staipa → Barra amministrazione e scegli le voci da nascondere.
 
 == Changelog ==
+
+= 1.4 =
+* Barra compatta: nuova scelta "Sui computer la barra parte aperta o chiusa". Sui telefoni parte sempre chiusa; il browser ricorda l'ultima scelta separatamente per telefono e computer.
 
 = 1.3 =
 * Telefoni: la barra resta agganciata in cima allo schermo. Con i temi che danno al body position:relative compariva una striscia vuota sopra la barra e la barra copriva la testata. Si può spegnere dalle impostazioni.

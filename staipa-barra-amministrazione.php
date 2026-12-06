@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Staipa Barra Amministrazione
  * Description: Alleggerisce la barra di amministrazione di WordPress: scegli dalle impostazioni quali voci nascondere, con una casella per ogni voce, e sul sito pubblico puoi ridurla a un'icona da aprire quando serve. Le voci vengono rilevate da sole mentre navighi il sito. Impostazioni in Staipa → Barra amministrazione.
- * Version: 1.3
+ * Version: 1.4
  * Author: Stefano Giolo
  * Author URI: https://www.stefanogiolo.it
  * License: GPLv2 or later
@@ -65,6 +65,7 @@ final class Staipa_Barra_Amministrazione {
 			'compatta'  => isset( $o['compatta'] ) && in_array( $o['compatta'], array( 'no', 'telefoni', 'sempre' ), true ) ? $o['compatta'] : 'no',
 			'posizione' => isset( $o['posizione'] ) && in_array( $o['posizione'], array( 'sinistra', 'destra' ), true ) ? $o['posizione'] : 'sinistra',
 			'correggi'  => isset( $o['correggi'] ) ? (int) (bool) $o['correggi'] : 1,
+			'avvio'     => isset( $o['avvio'] ) && in_array( $o['avvio'], array( 'aperta', 'chiusa' ), true ) ? $o['avvio'] : 'aperta',
 		);
 	}
 
@@ -112,8 +113,15 @@ final class Staipa_Barra_Amministrazione {
 			$regole .= '@media screen and (min-width:783px){#sba-pulsante{display:none!important}}';
 		}
 		echo '<style id="sba-compatta">' . $regole . '</style>' . "\n";
-		$soglia = $solo ? '(max-width:782px)' : 'all';
-		echo '<script id="sba-compatta-js">(function(){var m=window.matchMedia(' . wp_json_encode( $soglia ) . ');var a=true;try{a=localStorage.getItem("sba-aperta")!=="1"}catch(e){}if(a&&m.matches){document.documentElement.className+=" sba-chiusa";}})();</script>' . "\n";
+		// Stato iniziale: sui telefoni la barra parte chiusa; sui computer come
+		// scelto nelle impostazioni. Il browser ricorda l'ultima scelta, separata
+		// per telefono (sba-t) e computer (sba-c).
+		$js = '(function(){var T=window.matchMedia("(max-width:782px)"),solo=' . ( $solo ? 'true' : 'false' ) . ',avvioC=' . wp_json_encode( $o['avvio'] ) . ';'
+			. 'window.sbaChiave=function(){return T.matches?"sba-t":"sba-c";};'
+			. 'window.sbaChiudi=function(){var tel=T.matches;if(solo&&!tel){return false;}var v=null;try{v=localStorage.getItem(window.sbaChiave());}catch(e){}'
+			. 'if(v===null){return tel?true:(avvioC==="chiusa");}return v==="0";};'
+			. 'if(window.sbaChiudi()){document.documentElement.classList.add("sba-chiusa");}})();';
+		echo '<script id="sba-compatta-js">' . $js . '</script>' . "\n";
 	}
 
 	/** Icona per aprire e chiudere la barra, in un angolo in basso. */
@@ -128,7 +136,7 @@ final class Staipa_Barra_Amministrazione {
 		<script>
 		(function(){
 			var h=document.documentElement,b=document.body,p=document.getElementById('sba-pulsante'),
-				m=window.matchMedia(<?php echo wp_json_encode( $solo ? '(max-width:782px)' : 'all' ); ?>);
+				m=window.matchMedia('(max-width:782px)');
 			if(!p){return;}
 			function chiusa(){return h.classList.contains('sba-chiusa');}
 			function aggiorna(){
@@ -141,7 +149,7 @@ final class Staipa_Barra_Amministrazione {
 			}
 			p.addEventListener('click',function(){
 				h.classList.toggle('sba-chiusa');
-				try{localStorage.setItem('sba-aperta',chiusa()?'0':'1');}catch(e){}
+				try{localStorage.setItem(window.sbaChiave(),chiusa()?'0':'1');}catch(e){}
 				aggiorna();
 			});
 			if(m.addEventListener){m.addEventListener('change',function(e){if(!e.matches){h.classList.remove('sba-chiusa');}aggiorna();});}
@@ -259,12 +267,14 @@ final class Staipa_Barra_Amministrazione {
 			update_option( self::VISTE, array_intersect_key( self::rilevate(), array_flip( $nascoste ) ), false );
 		}
 		$compatta  = is_array( $valore ) && isset( $valore['compatta'] ) && in_array( $valore['compatta'], array( 'no', 'telefoni', 'sempre' ), true ) ? $valore['compatta'] : 'no';
+		$avvio     = is_array( $valore ) && isset( $valore['avvio'] ) && in_array( $valore['avvio'], array( 'aperta', 'chiusa' ), true ) ? $valore['avvio'] : 'aperta';
 		$posizione = is_array( $valore ) && isset( $valore['posizione'] ) && in_array( $valore['posizione'], array( 'sinistra', 'destra' ), true ) ? $valore['posizione'] : 'sinistra';
 		return array(
 			'nascoste'  => array_values( array_unique( $nascoste ) ),
 			'compatta'  => $compatta,
 			'posizione' => $posizione,
 			'correggi'  => is_array( $valore ) && ! empty( $valore['correggi'] ) ? 1 : 0,
+			'avvio'     => $avvio,
 		);
 	}
 
@@ -313,6 +323,12 @@ final class Staipa_Barra_Amministrazione {
 							<label style="display:block"><input type="radio" name="<?php echo esc_attr( self::OPTION ); ?>[compatta]" value="<?php echo esc_attr( $v ); ?>" <?php checked( $o['compatta'], $v ); ?>> <?php echo esc_html( $l ); ?></label>
 						<?php endforeach; ?>
 					</td></tr>
+					<tr><th scope="row">Sui computer la barra parte</th><td>
+						<?php foreach ( array( 'aperta' => 'Aperta (si chiude con l\'icona)', 'chiusa' => 'Chiusa (si apre con l\'icona)' ) as $v => $l ) : ?>
+							<label style="display:block"><input type="radio" name="<?php echo esc_attr( self::OPTION ); ?>[avvio]" value="<?php echo esc_attr( $v ); ?>" <?php checked( $o['avvio'], $v ); ?>> <?php echo esc_html( $l ); ?></label>
+						<?php endforeach; ?>
+						<p class="description">Vale con "Su tutti i dispositivi". Sui telefoni la barra parte sempre chiusa.</p>
+					</td></tr>
 					<tr><th scope="row">Posizione dell'icona</th><td>
 						<?php foreach ( array( 'sinistra' => 'In basso a sinistra', 'destra' => 'In basso a destra' ) as $v => $l ) : ?>
 							<label style="display:block"><input type="radio" name="<?php echo esc_attr( self::OPTION ); ?>[posizione]" value="<?php echo esc_attr( $v ); ?>" <?php checked( $o['posizione'], $v ); ?>> <?php echo esc_html( $l ); ?></label>
@@ -338,7 +354,7 @@ final class Staipa_Barra_Amministrazione {
 			<li>Nascondere una voce la toglie solo dalla barra in alto: la funzione resta raggiungibile dal menu laterale del pannello.</li>
 			<li>Le voci con il tuo nome utente e il menu dell'account non si possono nascondere.</li>
 			<li>Le scelte valgono per tutti gli utenti che vedono la barra.</li>
-			<li><strong>Barra compatta:</strong> sul sito pubblico la barra parte chiusa e al suo posto c'è un'icona rotonda con il logo di WordPress in un angolo in basso. Toccala per aprire la barra, toccala di nuovo per chiuderla. Il browser ricorda se l'hai lasciata aperta o chiusa. Nel pannello di amministrazione la barra resta sempre normale.</li>
+			<li><strong>Barra compatta:</strong> sul sito pubblico la barra parte chiusa e al suo posto c'è un'icona rotonda con il logo di WordPress in un angolo in basso. Toccala per aprire la barra, toccala di nuovo per chiuderla. Sui telefoni la barra parte chiusa; sui computer parte aperta o chiusa come scegli in "Sui computer la barra parte". Il browser ricorda se l'hai lasciata aperta o chiusa, separatamente per telefono e computer. Nel pannello di amministrazione la barra resta sempre normale.</li>
 			<li>Con la barra chiusa il sito si vede come lo vede un visitatore: niente spazio in alto riservato alla barra e niente spostamenti della testata. Restano però le parti che il sito mostra solo a chi è collegato (per esempio i link "Modifica").</li>
 			<li><strong>Telefoni, barra agganciata in cima:</strong> sugli schermi fino a 600 pixel WordPress fa scorrere la barra con la pagina. Con alcuni temi la barra finisce così 46 pixel più in basso, con una striscia vuota sopra e la testata coperta. La casella la tiene ferma in cima allo schermo. È attiva di partenza; toglila se il tuo tema non ha il problema.</li>
 			<li>"Solo su telefoni" chiude la barra sugli schermi fino a 782 pixel, cioè dove WordPress la mostra più alta e dove copre più spesso il menu; sui computer resta normale.</li>

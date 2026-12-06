@@ -21,9 +21,9 @@ Nelle stesse impostazioni, alla voce **Barra compatta**:
 
 - **No**: la barra resta sempre visibile (comportamento di WordPress).
 - **Solo su telefoni**: sugli schermi fino a 782 pixel la barra parte chiusa; sui computer resta normale.
-- **Su tutti i dispositivi**: la barra parte chiusa ovunque sul sito pubblico.
+- **Su tutti i dispositivi**: l'icona c'è ovunque sul sito pubblico. Sui telefoni la barra parte chiusa; sui computer parte aperta o chiusa secondo la scelta **Sui computer la barra parte**.
 
-Al posto della barra compare un'icona rotonda con il logo di WordPress in un angolo in basso (a sinistra o a destra, a scelta): toccala per aprire o chiudere la barra. Il browser ricorda l'ultima scelta. Con la barra chiusa il plugin toglie lo spazio riservato in alto e la classe `admin-bar` dal `body`, così la testata del tema non si sposta e il sito si vede come lo vede un visitatore. Nel pannello di amministrazione la barra non cambia.
+Al posto della barra compare un'icona rotonda con il logo di WordPress in un angolo in basso (a sinistra o a destra, a scelta): toccala per aprire o chiudere la barra. Il browser ricorda l'ultima scelta, separatamente per telefono e computer. Con la barra chiusa il plugin toglie lo spazio riservato in alto e la classe `admin-bar` dal `body`, così la testata del tema non si sposta e il sito si vede come lo vede un visitatore. Nel pannello di amministrazione la barra non cambia.
 
 ## Barra sui telefoni
 
