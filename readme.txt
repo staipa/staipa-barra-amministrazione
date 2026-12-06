@@ -4,7 +4,7 @@ Tags: admin bar, toolbar, barra, amministrazione
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1
+Stable tag: 1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,6 +17,7 @@ Il plugin annota da solo le voci principali della barra di amministrazione mentr
 * Nascondere una voce la toglie solo dalla barra: la funzione resta raggiungibile dal menu laterale.
 * Il menu del tuo account non si può nascondere.
 * Le scelte valgono per tutti gli utenti che vedono la barra.
+* Barra compatta: sul sito pubblico la barra può restare chiusa (solo su telefoni o ovunque) e aprirsi con un'icona in un angolo in basso.
 
 = Interruttore di emergenza =
 
@@ -29,6 +30,9 @@ In wp-config.php: `define( 'STAIPA_SPEGNI', 'barra-amministrazione' );` riporta 
 3. Apri Staipa → Barra amministrazione e scegli le voci da nascondere.
 
 == Changelog ==
+
+= 1.2 =
+* Barra compatta sul sito pubblico: la barra parte chiusa e si apre con un'icona rotonda in basso, a sinistra o a destra. Si può attivare solo sui telefoni o su tutti i dispositivi; il browser ricorda se l'hai lasciata aperta. Con la barra chiusa la testata del tema non si sposta e il sito si vede come lo vede un visitatore.
 
 = 1.1 =
 * Le impostazioni sono nel menù **Staipa** della barra laterale dell'amministrazione (Staipa → …), che si apre su Staipa Git Updater. I vecchi indirizzi in Impostazioni e Strumenti portano alla pagina nuova; dopo il salvataggio compare di nuovo "Impostazioni salvate".

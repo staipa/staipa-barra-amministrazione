@@ -1,6 +1,6 @@
 # Staipa Barra Amministrazione
 
-Plugin WordPress che alleggerisce la barra di amministrazione (la barra nera in alto): dalle impostazioni scegli quali voci nascondere, con una casella per ogni voce.
+Plugin WordPress che alleggerisce la barra di amministrazione (la barra nera in alto): dalle impostazioni scegli quali voci nascondere, con una casella per ogni voce. Sul sito pubblico puoi anche ridurla a un'icona da aprire quando serve.
 
 ## Come si usa
 
@@ -14,6 +14,16 @@ Note:
 - Il menu del tuo account (in alto a destra) non si può nascondere.
 - Le scelte valgono per tutti gli utenti che vedono la barra.
 - La casella "Dimentica le voci non spuntate" svuota l'elenco delle voci rilevate (tranne quelle nascoste): utile dopo aver tolto dei plugin.
+
+## Barra compatta sul sito pubblico
+
+Nelle stesse impostazioni, alla voce **Barra compatta**:
+
+- **No**: la barra resta sempre visibile (comportamento di WordPress).
+- **Solo su telefoni**: sugli schermi fino a 782 pixel la barra parte chiusa; sui computer resta normale.
+- **Su tutti i dispositivi**: la barra parte chiusa ovunque sul sito pubblico.
+
+Al posto della barra compare un'icona rotonda con il logo di WordPress in un angolo in basso (a sinistra o a destra, a scelta): toccala per aprire o chiudere la barra. Il browser ricorda l'ultima scelta. Con la barra chiusa il plugin toglie lo spazio riservato in alto e la classe `admin-bar` dal `body`, così la testata del tema non si sposta e il sito si vede come lo vede un visitatore. Nel pannello di amministrazione la barra non cambia.
 
 ## Interruttore di emergenza
 
