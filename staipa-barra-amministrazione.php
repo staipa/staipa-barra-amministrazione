@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Staipa Barra Amministrazione
  * Description: Alleggerisce la barra di amministrazione di WordPress: scegli dalle impostazioni quali voci nascondere, con una casella per ogni voce, e sul sito pubblico puoi ridurla a un'icona da aprire quando serve. Le voci vengono rilevate da sole mentre navighi il sito. Impostazioni in Staipa → Barra amministrazione.
- * Version: 1.2
+ * Version: 1.3
  * Author: Stefano Giolo
  * Author URI: https://www.stefanogiolo.it
  * License: GPLv2 or later
@@ -34,6 +34,7 @@ final class Staipa_Barra_Amministrazione {
 		// Alcuni plugin aggiungono le loro voci solo all'ultimo momento
 		// (wp_before_admin_bar_render): per questo si lavora lì, per ultimi.
 		add_action( 'wp_before_admin_bar_render', array( $self, 'filtra_barra' ), PHP_INT_MAX );
+		add_action( 'wp_head', array( $self, 'correggi_telefoni' ), 99 );
 		add_action( 'wp_head', array( $self, 'compatta_stile' ), 99 );
 		add_action( 'wp_footer', array( $self, 'compatta_pulsante' ), 99 );
 		add_action( 'admin_menu', array( $self, 'menu' ) );
@@ -63,7 +64,22 @@ final class Staipa_Barra_Amministrazione {
 			'nascoste'  => isset( $o['nascoste'] ) && is_array( $o['nascoste'] ) ? array_values( $o['nascoste'] ) : array(),
 			'compatta'  => isset( $o['compatta'] ) && in_array( $o['compatta'], array( 'no', 'telefoni', 'sempre' ), true ) ? $o['compatta'] : 'no',
 			'posizione' => isset( $o['posizione'] ) && in_array( $o['posizione'], array( 'sinistra', 'destra' ), true ) ? $o['posizione'] : 'sinistra',
+			'correggi'  => isset( $o['correggi'] ) ? (int) (bool) $o['correggi'] : 1,
 		);
+	}
+
+	/**
+	 * Correzione per i telefoni: sotto i 600 pixel WordPress mette la barra
+	 * in position:absolute. Se il tema dà al body position:relative, la barra
+	 * viene calcolata dall'inizio del body (già spostato di 46 pixel) e resta
+	 * una striscia vuota sopra, con la barra che copre la testata.
+	 * Con position:fixed la barra si aggancia sempre al bordo dello schermo.
+	 */
+	public function correggi_telefoni() {
+		if ( self::spento() || is_admin() || ! is_admin_bar_showing() || ! self::opzioni()['correggi'] ) {
+			return;
+		}
+		echo '<style id="sba-correggi">@media screen and (max-width:600px){#wpadminbar{position:fixed!important;top:0!important}}</style>' . "\n";
 	}
 
 	/** Vero se sul sito pubblico la barra va ridotta a un'icona. */
@@ -248,6 +264,7 @@ final class Staipa_Barra_Amministrazione {
 			'nascoste'  => array_values( array_unique( $nascoste ) ),
 			'compatta'  => $compatta,
 			'posizione' => $posizione,
+			'correggi'  => is_array( $valore ) && ! empty( $valore['correggi'] ) ? 1 : 0,
 		);
 	}
 
@@ -301,6 +318,10 @@ final class Staipa_Barra_Amministrazione {
 							<label style="display:block"><input type="radio" name="<?php echo esc_attr( self::OPTION ); ?>[posizione]" value="<?php echo esc_attr( $v ); ?>" <?php checked( $o['posizione'], $v ); ?>> <?php echo esc_html( $l ); ?></label>
 						<?php endforeach; ?>
 					</td></tr>
+					<tr><th scope="row">Telefoni</th><td>
+						<label><input type="checkbox" name="<?php echo esc_attr( self::OPTION ); ?>[correggi]" value="1" <?php checked( $o['correggi'], 1 ); ?>> Tieni la barra agganciata in cima allo schermo</label>
+						<p class="description">Corregge la striscia vuota che compare sopra la barra sui telefoni con alcuni temi, quando la barra copre la testata.</p>
+					</td></tr>
 				</table>
 				<p><label><input type="checkbox" name="<?php echo esc_attr( self::OPTION ); ?>[dimentica]" value="1"> Dimentica le voci non spuntate (utile dopo aver tolto dei plugin: l'elenco si ricostruisce da solo)</label></p>
 				<?php submit_button( 'Salva' ); ?>
@@ -319,6 +340,7 @@ final class Staipa_Barra_Amministrazione {
 			<li>Le scelte valgono per tutti gli utenti che vedono la barra.</li>
 			<li><strong>Barra compatta:</strong> sul sito pubblico la barra parte chiusa e al suo posto c'è un'icona rotonda con il logo di WordPress in un angolo in basso. Toccala per aprire la barra, toccala di nuovo per chiuderla. Il browser ricorda se l'hai lasciata aperta o chiusa. Nel pannello di amministrazione la barra resta sempre normale.</li>
 			<li>Con la barra chiusa il sito si vede come lo vede un visitatore: niente spazio in alto riservato alla barra e niente spostamenti della testata. Restano però le parti che il sito mostra solo a chi è collegato (per esempio i link "Modifica").</li>
+			<li><strong>Telefoni, barra agganciata in cima:</strong> sugli schermi fino a 600 pixel WordPress fa scorrere la barra con la pagina. Con alcuni temi la barra finisce così 46 pixel più in basso, con una striscia vuota sopra e la testata coperta. La casella la tiene ferma in cima allo schermo. È attiva di partenza; toglila se il tuo tema non ha il problema.</li>
 			<li>"Solo su telefoni" chiude la barra sugli schermi fino a 782 pixel, cioè dove WordPress la mostra più alta e dove copre più spesso il menu; sui computer resta normale.</li>
 			<li><strong>Emergenza:</strong> se qualcosa non va e non riesci a entrare nel pannello, aggiungi in <code>wp-config.php</code> la riga <code>define( 'STAIPA_SPEGNI', 'barra-amministrazione' );</code> e la barra torna completa. Puoi elencare più plugin Staipa separati da virgola, oppure scrivere <code>tutti</code>.</li>
 		</ul>

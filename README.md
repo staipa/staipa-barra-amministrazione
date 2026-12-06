@@ -25,6 +25,10 @@ Nelle stesse impostazioni, alla voce **Barra compatta**:
 
 Al posto della barra compare un'icona rotonda con il logo di WordPress in un angolo in basso (a sinistra o a destra, a scelta): toccala per aprire o chiudere la barra. Il browser ricorda l'ultima scelta. Con la barra chiusa il plugin toglie lo spazio riservato in alto e la classe `admin-bar` dal `body`, così la testata del tema non si sposta e il sito si vede come lo vede un visitatore. Nel pannello di amministrazione la barra non cambia.
 
+## Barra sui telefoni
+
+Sugli schermi fino a 600 pixel WordPress fa scorrere la barra con la pagina (`position:absolute`). Con i temi che danno al `body` `position:relative` la barra finisce 46 pixel più in basso, con una striscia vuota sopra e la testata coperta. La casella **Tieni la barra agganciata in cima allo schermo** (attiva di partenza) la tiene ferma con `position:fixed`.
+
 ## Interruttore di emergenza
 
 Se qualcosa non va e non riesci a entrare nel pannello, aggiungi in `wp-config.php`:
